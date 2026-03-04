@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Misti ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff9ad5,#ff5ca8,#ff2e93);
+  background-size:300% 300%;
+  animation:bgMove 8s infinite alternate;
+}
+
+@keyframes bgMove{
+  0%{background-position:left;}
+  100%{background-position:right;}
+}
+
+/* Container */
+.container{
+  text-align:center;
+  color:white;
+  padding:20px;
+}
+
+/* Question text */
+h1{
+  font-size:2.4rem;
+  margin-bottom:40px;
+  text-shadow:0 0 20px #fff;
+}
+
+/* Buttons */
+.btns{
+  position:relative;
+  height:120px;
+}
+
+button{
+  padding:14px 30px;
+  border:none;
+  border-radius:40px;
+  font-size:18px;
+  cursor:pointer;
+  transition:.3s;
+  position:absolute;
+}
+
+#yes{
+  left:40%;
+  background:#00ff9d;
+  color:black;
+  box-shadow:0 0 20px #00ff9d;
+}
+
+#yes:hover{
+  transform:scale(1.1);
+}
+
+#no{
+  right:40%;
+  background:#ff4b5c;
+  color:white;
+  box-shadow:0 0 20px #ff4b5c;
+}
+
+/* Love screen */
+.love-screen{
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  text-align:center;
+  color:white;
+}
+
+.love-text{
+  font-size:3rem;
+  animation:glow 1s infinite alternate;
+}
+
+.name{
+  font-size:1.6rem;
+  margin-top:20px;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px white; }
+  to{ text-shadow:0 0 40px pink, 0 0 80px red; }
+}
+
+/* Hearts */
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  from{
+    transform:translateY(100vh) scale(0.5);
+    opacity:1;
+  }
+  to{
+    transform:translateY(-10vh) scale(1.4);
+    opacity:0;
+  }
+}
+
+/* Mobile */
+@media(max-width:600px){
+  h1{font-size:1.8rem;}
+  .love-text{font-size:2.2rem;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Question Screen -->
+<div class="container" id="main">
+  <h1>Will you be my girlfriend? ❤️</h1>
+
+  <div class="btns">
+    <button id="yes">YES ❤️</button>
+    <button id="no">NO 😜</button>
+  </div>
+</div>
+
+<!-- Love Screen -->
+<div class="love-screen" id="love">
+  <div class="love-text">I Love You Forever ❤️</div>
+  <div class="name">For my princess misti ❤️</div>
+</div>
+
+<!-- Soft romantic music -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8a7e095b1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const main = document.getElementById("main");
+const love = document.getElementById("love");
+const music = document.getElementById("music");
+
+/* NO button runs away */
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+/* YES clicked */
+yesBtn.addEventListener("click", () => {
+  main.style.display = "none";
+  love.style.display = "flex";
+  music.play();
+
+  // create floating hearts
+  setInterval(createHeart, 250);
+});
+
+/* Hearts */
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (20 + Math.random()*30) + "px";
+  heart.style.animationDuration = (4 + Math.random()*4) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(()=> heart.remove(), 7000);
+}
+</script>
+
+</body>
+</html>
